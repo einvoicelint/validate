@@ -1,0 +1,34 @@
+name: EinvoiceLint – validate e-invoices
+description: Validate XRechnung, ZUGFeRD, Factur-X and EN 16931 invoices (XML and PDF/A-3) with KoSIT rules and plain-language fixes.
+author: EinvoiceLint
+branding:
+  icon: check-circle
+  color: blue
+inputs:
+  path:
+    description: Files or directories to validate (space-separated). Directories are scanned for .xml and .pdf.
+    required: true
+  api-key:
+    description: EinvoiceLint API key. Free key with 100 validations/month at https://einvoicelint.com/#pricing
+    required: false
+    default: ''
+  lang:
+    description: Language of explanations, en or de
+    required: false
+    default: en
+  fail-on:
+    description: error or warning
+    required: false
+    default: error
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        EINVOICELINT_API_KEY: ${{ inputs.api-key }}
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_LANG: ${{ inputs.lang }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        read -r -a paths <<< "$INPUT_PATH"
+        npx -y einvoicelint@1 "${paths[@]}" --format github --lang "$INPUT_LANG" --fail-on "$INPUT_FAIL_ON"

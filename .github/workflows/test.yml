@@ -1,0 +1,21 @@
+name: test
+on: [push, pull_request]
+jobs:
+  valid:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          path: examples/valid-xrechnung.xml
+  broken-must-fail:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: lint
+        continue-on-error: true
+        uses: ./
+        with:
+          path: examples/broken-xrechnung.xml
+      - if: steps.lint.outcome != 'failure'
+        run: echo "broken invoice passed" && exit 1
