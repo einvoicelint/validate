@@ -4,14 +4,14 @@ jobs:
   valid:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: ./
         with:
           path: examples/valid-xrechnung.xml
   broken-must-fail:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - id: lint
         continue-on-error: true
         uses: ./
